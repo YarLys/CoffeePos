@@ -240,31 +240,6 @@ POST /api/v1/orders
 
 ---
 
-## Схема базы данных
-
-```
-clients ──────────────────────── orders
-  id, full_name, phone,            id, number, status,
-  bonus_balance, status            total_price, bonus_used,
-                                   customer_id → clients.id
-                                   transaction_id → transactions.id
-
-menu_items ──── recipes ──── ingredients        orders ──── order_items
-  id, name,       id,          id, name,          id          id, order_id,
-  category,       menu_item_id unit,                           menu_item_id,
-  price,          ingredient_id current_stock,                 price, quantity
-  is_available    quantity,    min_stock,
-                  unit         purchase_price    order_items ── order_item_modifiers
-                                                                  id, order_item_id,
-modifiers                      transactions                        modifier_id
-  id, name,                      id, amount,
-  price_surcharge                payment_type,    modifiers
-                                 order_id          id, name,
-                                                   price_surcharge
-```
-
----
-
 ## Обработка ошибок
 
 | HTTP-код | Исключение | Причина |
